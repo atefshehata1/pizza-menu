@@ -69,49 +69,77 @@ function Header() {
 
 function Menu() {
   const pizzas = pizzaData;
-  // const pizzas = [];
-  // const numPizzas = 0;
+
+  const numPizzas = pizzas.length;
 
   return (
     <main className="menu">
       <h2> Our Menu </h2>
-      {pizzas && (
-        <ul className="pizzas">
-          {pizzas.map((pizza) => (
-            <Pizza pizzaObj={pizza} key={pizza.name} />
-          ))}
-        </ul>
+
+      {numPizzas > 0 ? (
+        <>
+          <p>
+            Authentic Italian cuisine. 6 creative dishes to choose from. All
+            from our stone oven, all organic, all delicious.
+          </p>
+          <ul className="pizzas">
+            {pizzas.map((pizza) => (
+              <Pizza pizzaObj={pizza} key={pizza.name} />
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p> We 're still Working on our menu. please come back later :)</p>
       )}
     </main>
   );
 }
 
-function Pizza(props) {
-  console.log(props); // props consider is obj
+function Pizza({ pizzaObj }) {
+  console.log(pizzaObj);
+  // if (props.pizzaObj.soldOut) return <p> sold Out </p>;
+
+  const { photoName, name, ingredients, price, soldOut } = pizzaObj;
 
   return (
-    <li className="pizza">
-      <img src={props.pizzaObj.photoName} alt={props.pizzaObj.name} />
+    <li className={`pizza ${soldOut ? "sold-out" : ""}`}>
+      <img src={photoName} alt={name} />
       <div>
-        <h3> {props.pizzaObj.name} </h3>
-        <p> {props.pizzaObj.ingredients} </p>
-        <span> {props.pizzaObj.price} </span>
+        <h3> {name} </h3>
+        <p> {ingredients} </p>
+        <span> {soldOut ? "SOLD OUT" : price} </span>
       </div>
     </li>
+  );
+}
+
+function Order({ closeHour, openHour }) {
+  return (
+    <div className="order">
+      <p>
+        We're open from {openHour} until {closeHour}:00 come visit us or order
+        online
+      </p>
+      <button className="btn"> isOrder </button>
+    </div>
   );
 }
 
 function Footer() {
   const Hour = new Date().getHours();
   const openHour = 12;
-  const closeHour = 22;
+  const closeHour = 24;
   const isOpen = Hour >= openHour && Hour <= closeHour;
-  console.log(isOpen); // true & false
 
   return (
     <footer className="footer">
-      {isOpen && (
-        <p> We're open until {closeHour}:00 come visit us or order online </p>
+      {isOpen ? (
+        <Order closeHour={closeHour} openHour={openHour} />
+      ) : (
+        <p>
+          We 're happy to welcome you between {openHour}:00 and {closeHour}
+          :00.
+        </p>
       )}
     </footer>
   );
